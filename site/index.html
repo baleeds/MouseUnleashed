@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mouse Unleashed: trackpad gestures for the Magic Mouse</title>
+  <meta name="description" content="A free menu bar app that gives the Magic Mouse trackpad-style gestures: Mission Control, App Exposé and switching desktops with two fingers.">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <img class="icon" src="icon.png" width="160" height="160" alt="Mouse Unleashed icon">
+      <h1>Mouse Unleashed</h1>
+      <p class="tagline">The Magic Mouse gestures that should have been there all along.</p>
+      <a class="download" id="download" href="#">Download for Mac</a>
+      <p class="fine">Free · macOS 13 or later · Magic Mouse required</p>
+    </header>
+
+    <section>
+      <h2>Gestures</h2>
+      <p>Two fingers on the mouse do what three fingers do on a trackpad.</p>
+      <table>
+        <tr><th>On the mouse</th><th>Does</th></tr>
+        <tr><td>One finger</td><td>Scroll, as before</td></tr>
+        <tr><td>Two fingers up</td><td>Mission Control: every open window</td></tr>
+        <tr><td>Two fingers down</td><td>All windows of the current app</td></tr>
+        <tr><td>Two fingers left or right</td><td>Switch desktops and full-screen apps</td></tr>
+      </table>
+      <p>On macOS 27 and later, the screen follows your fingers as it does on a trackpad. Let go past
+        40% of the way to finish, or flick.</p>
+    </section>
+
+    <section>
+      <h2>Install</h2>
+      <ol>
+        <li>Open the downloaded disk image and drag <strong>Mouse Unleashed</strong> into
+          <strong>Applications</strong>.</li>
+        <li>Open it, then allow it under <strong>System Settings › Privacy &amp; Security ›
+          Accessibility</strong>. It needs this to switch desktops and to stop the page scrolling
+          while you swipe.</li>
+        <li>In <strong>System Settings › Mouse › More Gestures</strong>, turn off <em>Swipe between
+          pages</em> and <em>Swipe between full-screen applications</em>, so macOS doesn't act on the
+          same swipes.</li>
+      </ol>
+      <p>Mouse Unleashed lives in the menu bar. Turn on <strong>Open at Login</strong> there to keep it
+        running.</p>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <p>The app reads touches from the Magic Mouse's surface and sends macOS the same gesture events a
+        trackpad would. It uses parts of macOS that Apple doesn't document, so a future macOS update
+        could break it. Everything happens on your Mac; the app sends nothing anywhere.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a id="source" href="#">Source code</a> · Not affiliated with Apple. Magic Mouse is a trademark
+    of Apple Inc.
+  </footer>
+
+  <script>
+    // On GitHub Pages (owner.github.io/repo/), link to this repository and its
+    // latest release. On a custom domain, set data-repo="owner/repo" on <body>.
+    (function () {
+      var repo = document.body.dataset.repo;
+      var host = location.hostname.match(/^([^.]+)\.github\.io$/);
+      var path = location.pathname.split("/").filter(Boolean)[0];
+      if (!repo && host && path) repo = host[1] + "/" + path;
+      if (!repo) return;
+      var base = "https://github.com/" + repo;
+      document.getElementById("download").href = base + "/releases/latest/download/Mouse-Unleashed.dmg";
+      document.getElementById("source").href = base;
+    })();
+  </script>
+</body>
+</html>

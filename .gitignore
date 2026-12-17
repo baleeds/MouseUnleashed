@@ -1,0 +1,4 @@
+.venv/
+build/
+signing.local.sh
+.DS_Store
